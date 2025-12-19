@@ -52,6 +52,25 @@ if($couleur = "black"){
 }
 ?>
 <h2>exo4</h2>
-
+    <form action="index.php" method="POST">
+        <input type="number" id="dice" name="dice">
+        <input type="submit">
+    </form>
+    <h2>exo5</h2>
+    <form action="index.php" method="POST" >
+        <label for="connect">Utilisateur:</label>
+        <input type="text" name="admin" id="admin">
+        <label for="password">Mots De Passe:</label>
+        <input type="text" name="password" id="password">
+        <input type="submit" value="validez">
+    </form>
+    <?php 
+    var_dump($_POST);
+    if ($_POST['admin'] == 'admin' && $_POST['password'] == '1234'){
+        var_dump("dans la boucle");
+        header('location: connection.php');
+        exit();
+    }
+    ?>
 </body>
 </html>
